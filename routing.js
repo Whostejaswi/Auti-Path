@@ -1,6 +1,4 @@
-console.log("Program started");
-
-function dijkstra(graph, start, end)
+export function dijkstra(graph, start, end)
 {
     const distances = {}; //stores shortest distance from start to each node
     const previous = {}; //stores previous node in the shortest path
