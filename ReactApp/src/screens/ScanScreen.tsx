@@ -42,7 +42,7 @@ function readLocation(value: string | undefined): string | null {
   try {
     const location = JSON.parse(value).location;
     return VALID_LOCATIONS.includes(location) ? location : null;
-  } catch (e) {
+  } catch {
     return null;
   }
 }
