@@ -87,6 +87,19 @@ function SettingsScreen({ navigation }) {
         placeholderTextColor={theme.subText}
       />
 
+      <TouchableOpacity
+        style={[
+          styles.button,
+          styles.caregiver,
+          { borderColor: theme.primary },
+        ]}
+        onPress={() => navigation.navigate('SignIn')}
+      >
+        <Text style={[styles.buttonText, { color: theme.text }]}>
+          Caregiver account
+        </Text>
+      </TouchableOpacity>
+
       {/* Firebase note for caregivers */}
       <View style={[styles.noteBox, { borderLeftColor: theme.accent }]}>
         <Text style={[styles.noteText, { color: theme.subText }]}>
@@ -154,6 +167,10 @@ const styles = StyleSheet.create({
     padding: 14,
     fontSize: 18,
     marginTop: 8,
+    marginBottom: 24,
+  },
+  caregiver: {
+    borderWidth: 2,
     marginBottom: 24,
   },
   noteBox: {

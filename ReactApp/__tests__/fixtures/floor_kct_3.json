@@ -1,0 +1,392 @@
+{
+  "floors": [
+    {
+      "id": "floor_kct_3",
+      "building_id": "building_001",
+      "floor_number": 3,
+      "name": "KCT Main Block - Third Floor",
+      "map_image_url": null,
+      "width": 40,
+      "height": 30,
+      "origin_x": 0,
+      "origin_y": -12,
+      "coordinates": "schematic",
+      "sensory_multiplier": 2,
+      "is_active": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "f3_main_elevator",
+      "floor_id": "floor_kct_3",
+      "type": "elevator",
+      "label": "Main Elevator",
+      "x": 20,
+      "y": 0,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_main_elevator__shola",
+        "edge_f3_main_elevator__stairs",
+        "edge_f3_main_elevator__waiting_area"
+      ]
+    },
+    {
+      "id": "f3_stairs",
+      "floor_id": "floor_kct_3",
+      "type": "stairs",
+      "label": "Stairs",
+      "x": 18,
+      "y": 0,
+      "is_destination": false,
+      "connected_edges": [
+        "edge_f3_main_elevator__stairs"
+      ]
+    },
+    {
+      "id": "f3_waiting_area",
+      "floor_id": "floor_kct_3",
+      "type": "landmark",
+      "label": "Waiting Area",
+      "x": 24,
+      "y": 0,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_main_elevator__waiting_area",
+        "edge_f3_waiting_area__lab_1",
+        "edge_f3_waiting_area__kclas",
+        "edge_f3_long_corridor__waiting_area"
+      ]
+    },
+    {
+      "id": "f3_lab_1",
+      "floor_id": "floor_kct_3",
+      "type": "room",
+      "label": "Lab 1",
+      "x": 24,
+      "y": -5,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_waiting_area__lab_1",
+        "edge_f3_lab_1__lab_2"
+      ]
+    },
+    {
+      "id": "f3_lab_2",
+      "floor_id": "floor_kct_3",
+      "type": "room",
+      "label": "Lab 2",
+      "x": 24,
+      "y": -9,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_lab_1__lab_2"
+      ]
+    },
+    {
+      "id": "f3_shola",
+      "floor_id": "floor_kct_3",
+      "type": "landmark",
+      "label": "Shola",
+      "x": 20,
+      "y": 3,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_main_elevator__shola",
+        "edge_f3_shola__veranda"
+      ]
+    },
+    {
+      "id": "f3_veranda",
+      "floor_id": "floor_kct_3",
+      "type": "landmark",
+      "label": "Veranda",
+      "x": 20,
+      "y": 8,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_shola__veranda",
+        "edge_f3_veranda__long_corridor"
+      ]
+    },
+    {
+      "id": "f3_long_corridor",
+      "floor_id": "floor_kct_3",
+      "type": "junction",
+      "label": "Long Corridor",
+      "x": 20,
+      "y": 16,
+      "is_destination": false,
+      "connected_edges": [
+        "edge_f3_veranda__long_corridor",
+        "edge_f3_long_corridor__munch_box",
+        "edge_f3_long_corridor__kclas",
+        "edge_f3_long_corridor__waiting_area"
+      ]
+    },
+    {
+      "id": "f3_munch_box",
+      "floor_id": "floor_kct_3",
+      "type": "room",
+      "label": "Munch Box",
+      "x": 10,
+      "y": 16,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_long_corridor__munch_box"
+      ]
+    },
+    {
+      "id": "f3_kclas",
+      "floor_id": "floor_kct_3",
+      "type": "room",
+      "label": "KCLAS",
+      "x": 30,
+      "y": 16,
+      "is_destination": true,
+      "connected_edges": [
+        "edge_f3_waiting_area__kclas",
+        "edge_f3_long_corridor__kclas"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_f3_main_elevator__shola",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_main_elevator",
+      "to_node": "f3_shola",
+      "distance": 3,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "↑",
+        "instruction": "Go straight — Shola is directly ahead of you",
+        "landmark_hint": "👀 Shola is the office-like space directly in front of you as you exit the elevator"
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "↓",
+        "instruction": "Walk back toward the Main Elevator",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_main_elevator__stairs",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_main_elevator",
+      "to_node": "f3_stairs",
+      "distance": 2,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "←",
+        "instruction": "Turn left toward the Stairs",
+        "landmark_hint": null
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "→",
+        "instruction": "Turn right back toward the Main Elevator",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_main_elevator__waiting_area",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_main_elevator",
+      "to_node": "f3_waiting_area",
+      "distance": 4,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "→",
+        "instruction": "Turn right toward the Waiting Area",
+        "landmark_hint": null
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "←",
+        "instruction": "Turn left and walk toward the Main Elevator",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_waiting_area__lab_1",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_waiting_area",
+      "to_node": "f3_lab_1",
+      "distance": 5,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "↓",
+        "instruction": "Go straight down into the lab wing",
+        "landmark_hint": null
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "↑",
+        "instruction": "Walk back up to the Waiting Area",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_waiting_area__kclas",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_waiting_area",
+      "to_node": "f3_kclas",
+      "distance": 12,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "↑",
+        "instruction": "Go straight and turn left toward KCLAS",
+        "landmark_hint": null
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "→",
+        "instruction": "Turn right and walk toward the Waiting Area",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_lab_1__lab_2",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_lab_1",
+      "to_node": "f3_lab_2",
+      "distance": 4,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "↓",
+        "instruction": "Continue straight ahead to Lab 2",
+        "landmark_hint": null
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "↑",
+        "instruction": "Walk back to Lab 1",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_shola__veranda",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_shola",
+      "to_node": "f3_veranda",
+      "distance": 5,
+      "path_type": "corridor",
+      "sensory_cost": 1,
+      "sensory_load": "medium",
+      "forward": {
+        "arrow": "↑",
+        "instruction": "Walk around Shola and go straight toward the Veranda",
+        "landmark_hint": "👀 Walk around the Shola office space to reach the Veranda"
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "↓",
+        "instruction": "Walk back around the Veranda toward Shola",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_veranda__long_corridor",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_veranda",
+      "to_node": "f3_long_corridor",
+      "distance": 8,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "↑",
+        "instruction": "Walk around the Veranda and go straight to reach the corridor",
+        "landmark_hint": "👀 You will see the open balcony — walk around it to reach the corridor"
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "↓",
+        "instruction": "Walk back toward the Veranda",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_long_corridor__munch_box",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_long_corridor",
+      "to_node": "f3_munch_box",
+      "distance": 10,
+      "path_type": "corridor",
+      "sensory_cost": 6,
+      "sensory_load": "high",
+      "forward": {
+        "arrow": "←",
+        "instruction": "Turn left — walk straight down the corridor",
+        "landmark_hint": "👀 Look for the Ganesha statue on your left — Munch Box is just to its right"
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "→",
+        "instruction": "Turn right back onto the corridor",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_long_corridor__kclas",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_long_corridor",
+      "to_node": "f3_kclas",
+      "distance": 10,
+      "path_type": "corridor",
+      "sensory_cost": 1,
+      "sensory_load": "medium",
+      "forward": {
+        "arrow": "→",
+        "instruction": "Turn right — walk straight down the corridor",
+        "landmark_hint": null
+      },
+      "one_way": false,
+      "backward": {
+        "arrow": "←",
+        "instruction": "Turn left back onto the corridor",
+        "landmark_hint": null
+      }
+    },
+    {
+      "id": "edge_f3_long_corridor__waiting_area",
+      "floor_id": "floor_kct_3",
+      "from_node": "f3_long_corridor",
+      "to_node": "f3_waiting_area",
+      "distance": 12,
+      "path_type": "corridor",
+      "sensory_cost": 0,
+      "sensory_load": "low",
+      "forward": {
+        "arrow": "→",
+        "instruction": "Turn right and walk straight toward the Waiting Area",
+        "landmark_hint": null
+      },
+      "one_way": true,
+      "backward": null
+    }
+  ],
+  "beacons": [],
+  "sensory_zones": [
+    {
+      "id": "zone_f3_munch_box",
+      "floor_id": "floor_kct_3",
+      "near_node": "f3_munch_box",
+      "sensory_type": "loud",
+      "intensity": "high",
+      "notes": "Munch Box canteen: crowded and loud during lunch hours"
+    }
+  ]
+}
