@@ -47,7 +47,7 @@ function readLocation(value: string | undefined): string | null {
   }
 }
 
-function ScanScreen({ navigation }) {
+function ScanScreen({ route, navigation }) {
   const { theme } = useTheme();
   const isFocused = useIsFocused();
   const { hasPermission, requestPermission } = useCameraPermission();
@@ -70,6 +70,15 @@ function ScanScreen({ navigation }) {
 
   function goToDestination(location: string) {
     handled.current = true;
+    if (route.params?.forNavigation) {
+      // Mid-walk scan: no buzz, because it may be a wrong turn
+      navigation.popTo(
+        'Navigation',
+        { scanned: location, scanId: Date.now() },
+        { merge: true },
+      );
+      return;
+    }
     Vibration.vibrate(80);
     navigation.navigate('SelectDestination', { startingPoint: location });
   }

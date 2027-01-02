@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { ThemeProvider } from './src/theme/ThemeContext';
+import CalmBreakButton from './src/components/CalmBreakButton';
 
 import HomeScreen from './src/screens/HomeScreen';
 import ScanScreen from './src/screens/ScanScreen';
@@ -15,52 +16,60 @@ import SettingsScreen from './src/screens/SettingsScreen';
 const Stack = createNativeStackNavigator();
 
 function App() {
-    return (
-        <ThemeProvider>
-            <NavigationContainer>
-                <Stack.Navigator initialRouteName="Home">
-                    <Stack.Screen
-                        name="Home"
-                        component={HomeScreen}
-                        options={{ title: 'AutiPath' }}
-                    />
-                    <Stack.Screen
-                        name="Scan"
-                        component={ScanScreen}
-                        options={{ title: 'Scan QR Code' }}
-                    />
-                    <Stack.Screen
-                        name="SelectDestination"
-                        component={SelectDestinationScreen}
-                        options={{ title: 'Choose Destination' }}
-                    />
-                    <Stack.Screen
-                        name="Navigation"
-                        component={NavigationScreen}
-                        options={{ title: 'Navigate' }}
-                    />
-                    <Stack.Screen
-                        name="Arrival"
-                        component={ArrivalScreen}
-                        options={{ title: 'Arrived!' }}
-                    />
-                    <Stack.Screen
-                        name="Panic"
-                        component={PanicScreen}
-                        options={{
-                            title: 'Take a Break',
-                            headerBackVisible: false,
-                        }}
-                    />
-                    <Stack.Screen
-                        name="Settings"
-                        component={SettingsScreen}
-                        options={{ title: 'Colour Theme' }}
-                    />
-                </Stack.Navigator>
-            </NavigationContainer>
-        </ThemeProvider>
-    );
+  return (
+    <ThemeProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Home"
+          screenOptions={({ navigation }) => ({
+            headerRight: () => (
+              <CalmBreakButton onPress={() => navigation.navigate('Panic')} />
+            ),
+          })}
+        >
+          <Stack.Screen
+            name="Home"
+            component={HomeScreen}
+            options={{ title: 'AutiPath' }}
+          />
+          <Stack.Screen
+            name="Scan"
+            component={ScanScreen}
+            options={{ title: 'Scan QR Code' }}
+          />
+          <Stack.Screen
+            name="SelectDestination"
+            component={SelectDestinationScreen}
+            options={{ title: 'Choose Destination' }}
+          />
+          <Stack.Screen
+            name="Navigation"
+            component={NavigationScreen}
+            options={{ title: 'Navigate' }}
+          />
+          <Stack.Screen
+            name="Arrival"
+            component={ArrivalScreen}
+            options={{ title: 'Arrived!' }}
+          />
+          <Stack.Screen
+            name="Panic"
+            component={PanicScreen}
+            options={{
+              title: 'Calm Break',
+              headerBackVisible: false,
+              headerRight: undefined,
+            }}
+          />
+          <Stack.Screen
+            name="Settings"
+            component={SettingsScreen}
+            options={{ title: 'Settings' }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </ThemeProvider>
+  );
 }
 
 export default App;

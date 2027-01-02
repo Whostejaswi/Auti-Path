@@ -1,149 +1,158 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-    View, Text, TouchableOpacity,
-    StyleSheet, Vibration
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Linking,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useIsFocused } from '@react-navigation/native';
 import { useTheme } from '../theme/ThemeContext';
+import { EXIT, quietRoute } from '../floorplan';
 
+export const ADULT_PHONE_KEY = 'autipath_adult_phone';
+
+// The calm break screen. No sound, no vibration, no animation.
 function PanicScreen({ route, navigation }) {
-    const { theme } = useTheme();
-    const { destination } = route.params ?? {};
+  const { theme } = useTheme();
+  const isFocused = useIsFocused();
+  const { at, startingPoint, destination } = route.params ?? {};
+  const [phone, setPhone] = useState<string | null>(null);
 
-    // Gentle double pulse vibration when panic screen opens
-    // so child knows the app responded
-    useEffect(() => {
-        Vibration.vibrate([0, 200, 100, 200]);
-    }, []);
+  useEffect(() => {
+    AsyncStorage.getItem(ADULT_PHONE_KEY)
+      .then(setPhone)
+      .catch(e => console.log('Phone load error:', e));
+  }, [isFocused]);
 
-    function handleRestart() {
-        Vibration.vibrate(100);
-        // Reset to beginning — clears the whole navigation stack
-        navigation.reset({
-            index: 0,
-            routes: [{ name: 'Home' }],
-        });
-    }
+  function walkTo(place: string) {
+    const result = quietRoute(at, place);
+    navigation.reset({
+      index: 1,
+      routes: [
+        { name: 'Home' },
+        {
+          name: 'Navigation',
+          params: {
+            path: result.path,
+            destination: place,
+            startingPoint: at,
+          },
+        },
+      ],
+    });
+  }
 
-    return (
-        <View style={[styles.container, { backgroundColor: theme.background }]}>
+  const primaryButton = [styles.button, { backgroundColor: theme.primary }];
+  const outlineButton = [
+    styles.button,
+    styles.outline,
+    { borderColor: theme.primary },
+  ];
 
-            {/* Calming header — not alarming */}
-            <Text style={styles.emoji}>😊</Text>
-            <Text style={[styles.title, { color: theme.primary }]}>
-                It's okay to stop
+  return (
+    <ScrollView
+      style={{ backgroundColor: theme.background }}
+      contentContainerStyle={styles.container}
+    >
+      <Text style={[styles.title, { color: theme.primary }]}>
+        It's okay to stop
+      </Text>
+      <Text style={[styles.message, { color: theme.subText }]}>
+        You can wait here for a moment.{'\n'}
+        There is no rush.
+      </Text>
+
+      <TouchableOpacity
+        style={primaryButton}
+        onPress={() => navigation.goBack()}
+      >
+        <Text style={[styles.buttonText, { color: theme.buttonText }]}>
+          {destination ? `Keep going to ${destination}` : 'I am ready'}
+        </Text>
+      </TouchableOpacity>
+
+      {at && at !== EXIT && (
+        <TouchableOpacity style={outlineButton} onPress={() => walkTo(EXIT)}>
+          <Text style={[styles.buttonText, { color: theme.text }]}>
+            Quiet way out ({EXIT})
+          </Text>
+        </TouchableOpacity>
+      )}
+
+      {at &&
+        startingPoint &&
+        startingPoint !== at &&
+        startingPoint !== EXIT && (
+          <TouchableOpacity
+            style={outlineButton}
+            onPress={() => walkTo(startingPoint)}
+          >
+            <Text style={[styles.buttonText, { color: theme.text }]}>
+              Quiet way back to {startingPoint}
             </Text>
-            <Text style={[styles.message, { color: theme.subText }]}>
-                You can wait here for a moment.{'\n'}
-                There is no rush.
-            </Text>
+          </TouchableOpacity>
+        )}
 
-            {/* Show where they were going */}
-            {destination && (
-                <View style={[styles.destinationBox,
-                    { backgroundColor: theme.cardBackground }]}>
-                    <Text style={[styles.destinationLabel,
-                        { color: theme.subText }]}>
-                        You were going to
-                    </Text>
-                    <Text style={[styles.destinationName,
-                        { color: theme.primary }]}>
-                        {destination}
-                    </Text>
-                </View>
-            )}
-
-            {/* Option 1 — restart from beginning */}
-            <TouchableOpacity
-                style={[styles.restartButton, { backgroundColor: theme.primary }]}
-                onPress={handleRestart}
-            >
-                <Text style={[styles.restartButtonText,
-                    { color: theme.buttonText }]}>
-                    🔄 Start Again from Beginning
-                </Text>
-            </TouchableOpacity>
-
-            {/* Option 2 — go back one step */}
-            <TouchableOpacity
-                style={[styles.backButton,
-                    { borderColor: theme.primary }]}
-                onPress={() => {
-                    Vibration.vibrate(100);
-                    navigation.goBack();
-                }}
-            >
-                <Text style={[styles.backButtonText,
-                    { color: theme.primary }]}>
-                    ← Go Back One Step
-                </Text>
-            </TouchableOpacity>
-
-        </View>
-    );
+      {phone ? (
+        <TouchableOpacity
+          style={outlineButton}
+          onPress={() => Linking.openURL(`tel:${phone}`)}
+        >
+          <Text style={[styles.buttonText, { color: theme.text }]}>
+            Call my grown-up
+          </Text>
+        </TouchableOpacity>
+      ) : (
+        <Text style={[styles.hint, { color: theme.subText }]}>
+          A grown-up can add their phone number in Settings.
+        </Text>
+      )}
+    </ScrollView>
+  );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 32,
-    },
-    emoji: {
-        fontSize: 72,
-        marginBottom: 16,
-    },
-    title: {
-        fontSize: 30,
-        fontWeight: 'bold',
-        marginBottom: 12,
-        textAlign: 'center',
-    },
-    message: {
-        fontSize: 18,
-        textAlign: 'center',
-        lineHeight: 28,
-        marginBottom: 32,
-    },
-    destinationBox: {
-        borderRadius: 12,
-        padding: 16,
-        alignItems: 'center',
-        marginBottom: 32,
-        width: '100%',
-    },
-    destinationLabel: {
-        fontSize: 14,
-        marginBottom: 4,
-    },
-    destinationName: {
-        fontSize: 22,
-        fontWeight: 'bold',
-    },
-    restartButton: {
-        paddingVertical: 18,
-        paddingHorizontal: 32,
-        borderRadius: 14,
-        width: '100%',
-        alignItems: 'center',
-        marginBottom: 14,
-    },
-    restartButtonText: {
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    backButton: {
-        paddingVertical: 16,
-        paddingHorizontal: 32,
-        borderRadius: 14,
-        width: '100%',
-        alignItems: 'center',
-        borderWidth: 2,
-    },
-    backButtonText: {
-        fontSize: 18,
-        fontWeight: '500',
-    },
+  container: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 32,
+  },
+  title: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+  message: {
+    fontSize: 18,
+    textAlign: 'center',
+    lineHeight: 28,
+    marginBottom: 32,
+  },
+  button: {
+    paddingVertical: 18,
+    paddingHorizontal: 24,
+    borderRadius: 14,
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  outline: {
+    borderWidth: 2,
+  },
+  buttonText: {
+    fontSize: 18,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  hint: {
+    fontSize: 14,
+    textAlign: 'center',
+    marginTop: 8,
+  },
 });
 
 export default PanicScreen;
